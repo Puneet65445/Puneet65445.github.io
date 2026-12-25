@@ -7,10 +7,10 @@
 <meta name="description" content="Used time-frequency methods to look for tiny bursts of nerve activity hidden in a high-rate ECG recording.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;800&family=Red+Hat+Text:wght@400;600&display=swap">
-<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../style.css?v=4">
 </head>
 <body>
-<header class="hero"><nav aria-label="Main"><a href="../index.html">Puneet Kumar Harish</a><a href="../index.html#projects">All projects</a></nav><div class="intro"><h1>Finding nerve activity in an ECG</h1><p>Used time-frequency methods to look for tiny bursts of nerve activity hidden in a high-rate ECG recording.</p><p class="meta">Team project, ASU EEE 505, Fall 2025 · MATLAB · with Gopika Sundari Pandiarajan Brindha and Krishnaprasad Sreekumar Nair</p></div></header>
+<header class="hero"><nav aria-label="Main"><a href="../index.html">Puneet Kumar Harish</a><a href="../index.html#projects">All projects</a></nav><div class="intro"><h1>Finding nerve activity in an ECG</h1><p>Used time-frequency methods to look for tiny bursts of nerve activity hidden in a high-rate ECG recording.</p><p class="meta">Team project, ASU EEE 505, Fall 2025 · MATLAB · with Gopika Sundari Pandiarajan Brindha and Krishnaprasad Sreekumar Nair</p><a class="btn" href="../reports/skin-nerve-activity-report.pdf">Read the report (PDF)</a></div></header>
 <main>
 <section class="band brief" aria-label="Project in brief"><div class="in three"><div><h2>The problem</h2><p>Nerve signals linked to stress may be hidden inside an ordinary heart recording, but they are tiny and very short.</p></div><div><h2>What we did</h2><p>We applied two time-frequency methods, which show how a signal’s frequencies change over time, to a real ECG recording.</p></div><div><h2>The result</h2><p>Both methods found short bursts in the expected range. Without a direct nerve recording to compare with, these are candidates, not proof.</p></div></div></section>
 <section class="band ice"><div class="in"><h2>Method</h2><ol class="flow"><li><b>Record</b>Public ECG dataset sampled at 5,000 Hz</li><li><b>Filter</b>Band-pass 350 to 1,000 Hz, zero phase</li><li><b>Decompose</b>Matching pursuit: explain the signal with short Gaussian-windowed tones</li><li><b>Sharpen</b>Synchrosqueezing: pull blurred energy onto its true frequency</li></ol></div></section>
