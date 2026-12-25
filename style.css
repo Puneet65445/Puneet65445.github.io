@@ -1,4 +1,4 @@
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1433);--ink:light-dark(#0b1433,#eef2ff);--soft:light-dark(#47506e,#b4bee0);--line:light-dark(#d3d8e6,#2c3a6e);--link:light-dark(#2438b8,#8fdfe3);--ice:light-dark(#dff3f4,#122052);--navy:#0b1433;--sun:#f7e463}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#000);--ink:light-dark(#000,#fff);--soft:var(--ink);--line:light-dark(#ccc,#444);--link:light-dark(#2438b8,#8fdfe3);--dlink:#8fdfe3;--ice:light-dark(#f3f3f3,#161616)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:24px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
@@ -7,45 +7,45 @@ h2{font-size:clamp(26px,3.4vw,38px);margin-bottom:24px}
 p{margin:0 0 14px;max-width:66ch}
 ul{margin:0;padding-left:20px;max-width:66ch}li{margin-bottom:8px}
 a{color:var(--link);text-underline-offset:3px}
-a:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+a:focus-visible{outline:3px solid var(--link);outline-offset:3px}
 img{max-width:100%;height:auto;display:block;background:#fff}
 .band{padding:clamp(40px,6vw,80px) max(5vw,18px)}
 .in{max-width:1160px;margin:auto}
 nav{display:flex;flex-wrap:wrap;gap:4px 24px;padding:14px max(5vw,18px)}
-nav a{color:#eef2ff;text-decoration:none;padding:9px 0;font-weight:600;font-size:16px}nav a:hover{text-decoration:underline}
-.hero{background:var(--navy);color:#eef2ff}
+nav a{color:var(--dlink);text-decoration:none;padding:9px 0;font-weight:600;font-size:16px}nav a:hover{text-decoration:underline}
+.hero{background:#000;color:#fff}
 .intro{padding:clamp(24px,4vw,52px) max(5vw,18px) 34px}
 .intro h1{font-size:clamp(34px,5.4vw,60px);max-width:18ch}.home .intro h1{max-width:none}
-.intro p{font-size:clamp(18px,2vw,21px);margin:16px 0 0;color:#ccd5f5;max-width:58ch}
-.intro .meta{font-size:16px;color:#b4bee0}
-.hero .btn{display:inline-block;background:var(--sun);color:var(--navy);font-weight:600;text-decoration:none;padding:11px 16px;margin:20px 10px 0 0}
+.intro p{font-size:clamp(18px,2vw,21px);margin:16px 0 0;color:#fff;max-width:58ch}
+.intro .meta{font-size:16px;color:#fff}
+.hero .btn{display:inline-block;background:#fff;color:#2438b8;font-weight:600;text-decoration:none;padding:11px 16px;margin:20px 10px 0 0}
 .fall{position:relative;height:clamp(290px,42vh,420px);overflow:hidden}
 .fall canvas{position:absolute;inset:0;width:100%;height:100%}
-.fall a{position:absolute;transform:translateX(-50%);background:var(--navy);color:#fff;font-weight:600;font-size:15px;line-height:1.2;padding:13px 12px;text-decoration:none;white-space:nowrap}
-.fall a:hover,.fall a:focus-visible{background:var(--sun);color:var(--navy)}
-.cap{padding:10px max(5vw,18px) 14px;font-size:14px;color:#b4bee0;margin:0;max-width:none}
+.fall a{position:absolute;transform:translateX(-50%);background:#000;color:var(--dlink);font-weight:600;font-size:15px;line-height:1.2;padding:13px 12px;text-decoration:none;white-space:nowrap}
+.fall a:hover,.fall a:focus-visible{background:#fff;color:#2438b8}
+.cap{padding:10px max(5vw,18px) 14px;font-size:14px;color:#fff;margin:0;max-width:none}
 @media(max-width:600px){.fall a{font-size:13px;padding:14px 8px}.fall a:first-of-type{transform:none;left:6px!important}}
 article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px 48px;padding:30px 0;border-top:1px solid var(--line)}
 article h3{font-size:clamp(21px,2.3vw,27px)}
 .meta{color:var(--soft);font-size:15px;margin:10px 0 0}
-.now{display:inline-block;background:var(--sun);color:#0b1433;font-weight:600;font-size:14px;padding:3px 9px;margin-top:12px}
+.now{display:inline-block;border:1px solid var(--ink);color:var(--ink);font-weight:600;font-size:14px;padding:3px 9px;margin-top:12px}
 .more{font-weight:600;display:inline-block;padding:8px 0}
-.ice{background:var(--ice)}.ice article{border-color:light-dark(#a9d3d6,#34467f)}
+.ice{background:var(--ice)}.ice article{border-color:var(--line)}
 .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:32px}
 figure{margin:0}figure img{border:1px solid var(--line);width:100%}
 figcaption{font-size:15px;color:var(--soft);margin-top:10px;max-width:60ch}
 .keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:24px 40px}
 .keys b{display:block;font:800 clamp(30px,4vw,46px)/1.1 "Red Hat Display",system-ui,sans-serif}
 .flow{display:flex;flex-wrap:wrap;gap:12px 34px;list-style:none;padding:0;margin:0;max-width:none}
-.flow li{border:1px solid #3b4fd8;flex:1 1 150px;background:var(--navy);color:#eef2ff;padding:16px;margin:0;position:relative;font-size:15px;line-height:1.4}
+.flow li{border:1px solid light-dark(#000,#777);flex:1 1 150px;background:#000;color:#fff;padding:16px;margin:0;position:relative;font-size:15px;line-height:1.4}
 .flow b{display:block;font-size:17px;margin-bottom:4px}
 .flow li:not(:last-child)::after{content:"→";position:absolute;right:-28px;top:50%;transform:translateY(-50%);color:var(--ink);font-size:22px}
 .bars{display:grid;gap:12px;max-width:760px}.bars div{display:grid;grid-template-columns:130px 1fr;gap:14px;align-items:center}
-.bars i{display:block;font-style:normal;font-weight:600;background:#3b4fd8;color:#fff;padding:7px 10px;white-space:nowrap}.bars .hi i{background:var(--sun);color:#0b1433}
+.bars i{display:block;font-style:normal;font-weight:600;background:light-dark(#d6d6d6,#3a3a3a);color:var(--ink);padding:7px 10px;white-space:nowrap}.bars .hi i{background:var(--ink);color:var(--bg)}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:40px 56px}
 dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:14px 48px;margin:0}dt{font-weight:600}dd{margin:0}
 @media(max-width:760px){article,dl{grid-template-columns:minmax(0,1fr)}dl{gap:2px}dd{margin-bottom:14px}.flow{gap:34px}.flow li{flex-basis:100%}.flow li:not(:last-child)::after{content:"↓";right:auto;left:16px;top:auto;bottom:-31px;transform:none}}
-#contact{background:var(--sun);color:#0b1433}
-#contact a{color:#0b1433;font-weight:600;display:inline-block;padding:8px 0}#contact a[hidden]{display:none}
+#contact{background:#000;color:#fff;border-top:1px solid #444}
+#contact a{color:var(--dlink);font-weight:600;display:inline-block;padding:8px 0}#contact a[hidden]{display:none}
 .row{display:flex;flex-wrap:wrap;gap:4px 32px;font-size:18px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
