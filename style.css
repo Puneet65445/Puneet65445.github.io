@@ -1,8 +1,8 @@
-:root{color-scheme:light dark;--bg:light-dark(#fff,#000);--ink:light-dark(#000,#fff);--soft:var(--ink);--line:light-dark(#ccc,#444);--link:light-dark(#2438b8,#8fdfe3);--dlink:#8fdfe3;--ice:light-dark(#f3f3f3,#161616)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#000);--ink:light-dark(#000,#fff);--soft:var(--ink);--line:light-dark(#ccc,#444);--link:var(--ink);--dlink:#fff;--ice:light-dark(#f3f3f3,#161616)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:24px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;font-weight:800;line-height:1.1;margin:0}
+h1,h2,h3{text-wrap:balance;font-family:"Red Hat Display",system-ui,sans-serif;font-weight:800;line-height:1.1;margin:0}
 h2{font-size:clamp(26px,3.4vw,38px);margin-bottom:24px}
 p{margin:0 0 14px;max-width:66ch}
 ul{margin:0;padding-left:20px;max-width:66ch}li{margin-bottom:8px}
@@ -18,11 +18,11 @@ nav a{color:var(--dlink);text-decoration:none;padding:9px 0;font-weight:600;font
 .intro h1{font-size:clamp(34px,5.4vw,60px);max-width:18ch}.home .intro h1{max-width:none}
 .intro p{font-size:clamp(18px,2vw,21px);margin:16px 0 0;color:#fff;max-width:58ch}
 .intro .meta{font-size:16px;color:#fff}
-.hero .btn{display:inline-block;background:#fff;color:#2438b8;font-weight:600;text-decoration:none;padding:11px 16px;margin:20px 10px 0 0}
+.hero .btn{display:inline-block;background:#fff;color:#000;font-weight:600;text-decoration:none;padding:11px 16px;margin:20px 10px 0 0}
 .fall{position:relative;height:clamp(290px,42vh,420px);overflow:hidden}
 .fall canvas{position:absolute;inset:0;width:100%;height:100%}
 .fall a{position:absolute;transform:translateX(-50%);background:#000;color:var(--dlink);font-weight:600;font-size:15px;line-height:1.2;padding:13px 12px;text-decoration:none;white-space:nowrap}
-.fall a:hover,.fall a:focus-visible{background:#fff;color:#2438b8}
+.fall a:hover,.fall a:focus-visible{background:#fff;color:#000}
 .cap{padding:10px max(5vw,18px) 14px;font-size:14px;color:#fff;margin:0;max-width:none}
 @media(max-width:600px){.fall a{font-size:13px;padding:14px 8px}.fall a:first-of-type{transform:none;left:6px!important}}
 article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px 48px;padding:30px 0;border-top:1px solid var(--line)}
