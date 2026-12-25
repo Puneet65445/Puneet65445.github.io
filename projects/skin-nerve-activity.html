@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Finding nerve activity in an ECG | Puneet Kumar Harish</title>
+<meta name="description" content="Used time-frequency methods to look for tiny bursts of nerve activity hidden in a high-rate ECG recording.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;800&family=Red+Hat+Text:wght@400;600&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="hero"><nav aria-label="Main"><a href="../index.html">Puneet Kumar Harish</a><a href="../index.html#projects">All projects</a></nav><div class="intro"><h1>Finding nerve activity in an ECG</h1><p>Used time-frequency methods to look for tiny bursts of nerve activity hidden in a high-rate ECG recording.</p><p class="meta">Team project, ASU EEE 505, Fall 2025 · MATLAB · with Gopika Sundari Pandiarajan Brindha and Krishnaprasad Sreekumar Nair</p></div></header>
+<main>
+<section class="band ice"><div class="in"><h2>Method</h2><ol class="flow"><li><b>Record</b>Public ECG dataset sampled at 5,000 Hz</li><li><b>Filter</b>Band-pass 350 to 1,000 Hz, zero phase</li><li><b>Decompose</b>Matching pursuit: explain the signal with short Gaussian-windowed tones</li><li><b>Sharpen</b>Synchrosqueezing: pull blurred energy onto its true frequency</li></ol></div></section>
+<section class="band "><div class="in"><h2>My part</h2><ul><li>Implemented matching pursuit in MATLAB with teammates, focusing on the time-frequency dictionary, atom extraction and reconstruction</li><li>Replaced the synthetic test signals with the real ECG recording and kept preprocessing the same for both methods</li></ul></div></section>
+<section class="band ice"><div class="in"><h2>Results</h2><div class="figs"><figure><img src="../img/skna-synthetic.png" alt="Synthetic bursts and their synchrosqueezed time-frequency map" loading="lazy"><figcaption>Check on synthetic data: each burst appears at the right time.</figcaption></figure><figure><img src="../img/skna-mpd.png" alt="Matching pursuit energy map of the real signal" loading="lazy"><figcaption>Matching pursuit on the real recording. Most selected bursts sit near 550 to 600 Hz.</figcaption></figure><figure><img src="../img/skna-sst.png" alt="ECG, filtered signal and synchrosqueezed reconstruction" loading="lazy"><figcaption>Raw ECG, the filtered high-frequency signal and the synchrosqueezed reconstruction.</figcaption></figure><figure><img src="../img/skna-residual.png" alt="Residual energy over 100 iterations" loading="lazy"><figcaption>After 100 atoms, more than 99% of the filtered energy is still unexplained.</figcaption></figure></div></div></section>
+<section class="band "><div class="in"><h2>What it shows</h2><p>Both methods locate short bursts, but matching pursuit explains under 1% of the energy after 100 atoms, so most of the band is broadband noise or activity the dictionary does not match. We had no direct nerve recording to compare with, so the bursts are candidates and not confirmed nerve activity.</p></div></section>
+</main>
+<section class="band"><div class="in"><p>Next project</p><h2 style="margin:0"><a href="ecg-classification.html">ECG classification</a></h2></div></section>
+<footer class="band" id="contact"><div class="in">
+  <h2>Get in touch</h2>
+  <div class="row"><a href="mailto:pharish2@asu.edu">pharish2@asu.edu</a><a href="https://www.linkedin.com/in/puneet-kumar-harish-ba6020384/">LinkedIn</a><a href="https://github.com/Puneet65445">GitHub</a></div>
+</div></footer>
+</body>
+</html>

@@ -4,118 +4,42 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Puneet Kumar Harish</title>
-<meta name="description" content="Embedded, wireless and DSP engineer. Software-defined radio, Linux drivers and fixed-point signal processing. MS Electrical Engineering, ASU, May 2027.">
+<meta name="description" content="Embedded, wireless and DSP engineer. Software-defined radio, embedded Linux and signal processing. MS Electrical Engineering, ASU, May 2027.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;800&family=Red+Hat+Text:wght@400;600&display=swap">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1433);--ink:light-dark(#0b1433,#eef2ff);--soft:light-dark(#47506e,#b4bee0);--line:light-dark(#d3d8e6,#2c3a6e);--link:light-dark(#2438b8,#8fdfe3);--navy:#0b1433;--sun:#f7e463}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:24px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;font-weight:800;line-height:1.1;margin:0}
-h2{font-size:clamp(28px,4vw,40px);margin-bottom:28px}
-p{margin:0 0 14px;max-width:66ch}
-a{color:var(--link);text-underline-offset:3px}
-a:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
-.band{padding:clamp(44px,7vw,88px) max(5vw,18px)}
-.in{max-width:1160px;margin:auto}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
-<body>
-<style>
-.hero{background:var(--navy);color:#eef2ff}
-.hero nav{display:flex;flex-wrap:wrap;gap:4px 24px;padding:14px max(5vw,18px)}
-.hero nav a{color:#eef2ff;text-decoration:none;padding:9px 0;font-weight:600;font-size:16px}
-.hero nav a:hover{text-decoration:underline}
-.intro{padding:clamp(24px,4vw,52px) max(5vw,18px) 30px}
-.intro h1{font-size:clamp(36px,6vw,64px)}
-.intro p{font-size:clamp(18px,2vw,21px);margin:16px 0 0;color:#ccd5f5;max-width:56ch}
-.fall{position:relative;height:clamp(290px,42vh,420px);overflow:hidden}
-.fall canvas{position:absolute;inset:0;width:100%;height:100%}
-.fall a{position:absolute;transform:translateX(-50%);background:var(--navy);color:#fff;font-weight:600;font-size:15px;line-height:1.2;padding:13px 12px;text-decoration:none;white-space:nowrap}
-.fall a:hover,.fall a:focus-visible{background:var(--sun);color:var(--navy)}
-@media(max-width:600px){.fall a{font-size:13px;padding:14px 8px}.fall a:first-of-type{transform:none;left:6px!important}}
-.cap{padding:10px max(5vw,18px) 14px;font-size:14px;color:#b4bee0;margin:0;max-width:none}
-</style>
+<body class="home">
 <header class="hero">
   <nav aria-label="Main"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
-  <div class="intro">
-    <h1>Puneet Kumar Harish</h1>
-    <p>I build embedded software for radios: Linux drivers, board bring-up and fixed-point signal processing. I finish my MS in Electrical Engineering at Arizona State in May 2027 and am looking for full-time embedded, wireless or DSP roles.</p>
-  </div>
-  <div class="fall">
-    <canvas id="fall" aria-hidden="true"></canvas>
-    <a href="#driver" style="left:14%;top:12%">AD9361 driver</a>
-    <a href="#monitor" style="left:34%;top:34%">Spectrum monitor</a>
-    <a href="#openwifi" style="left:55%;top:12%">openwifi</a>
-    <a href="#beam" style="left:73%;top:56%">Beamforming</a>
-    <a href="#stm32" style="left:88%;top:78%">STM32</a>
+  <div class="intro"><h1>Puneet Kumar Harish</h1>
+  <p>I build embedded software for radios: board bring-up, drivers and real-time signal processing. I finish my MS in Electrical Engineering at Arizona State in May 2027 and am looking for full-time embedded, wireless or DSP roles.</p></div>
+  <div class="fall"><canvas id="fall" aria-hidden="true"></canvas>
+    <a href="projects/spectrum-monitor.html" style="left:14%;top:12%">Spectrum monitor</a>
+    <a href="projects/openwifi.html" style="left:34%;top:34%">openwifi</a>
+    <a href="projects/beamforming.html" style="left:55%;top:12%">Beamforming</a>
+    <a href="projects/wifi-positioning.html" style="left:73%;top:56%">Wi-Fi positioning</a>
+    <a href="projects/duc-ddc.html" style="left:86%;top:78%">DUC/DDC</a>
   </div>
   <p class="cap">Simulated spectrum waterfall. Each signal is a project; pick one to read about it.</p>
 </header>
-
-<style>
-article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px 48px;padding:32px 0;border-top:1px solid var(--line)}
-article h3{font-size:clamp(22px,2.4vw,28px)}
-article .meta{color:var(--soft);font-size:15px;margin:10px 0 0}
-article .now{display:inline-block;background:var(--sun);color:#0b1433;font-weight:600;font-size:14px;padding:3px 9px;margin-top:12px}
-article ul{margin:0;padding-left:20px;max-width:66ch}
-article li{margin-bottom:8px}
-@media(max-width:760px){article{grid-template-columns:minmax(0,1fr)}}
-</style>
 <main>
-<section class="band" id="projects"><div class="in">
-  <h2>Projects</h2>
-
-  <article id="driver">
-    <div><h3>AD9361 Linux kernel driver</h3><p class="meta">C, Linux kernel, SPI, device tree</p><span class="now">In development</span></div>
-    <div><p>A from-scratch Linux driver for the AD9361 RF transceiver, written to understand the chip at register level instead of relying on the vendor driver.</p>
-    <ul><li>First stage covers SPI register access and reading back the chip ID.</li><li>Staged design using device-tree overlays, with its own compatible string so it never collides with the Analog Devices driver.</li></ul></div>
-  </article>
-
-  <article id="monitor">
-    <div><h3>Real-time spectrum monitor</h3><p class="meta">C, libiio, fixed-point DSP, FFT</p></div>
-    <div><p>A fixed-point spectrum monitor that streams live IQ samples from an ANTSDR E200 radio and shows what is on the air.</p>
-    <ul><li>FFT-based channelizer in C, fed through libiio.</li><li>Excludes the DC leakage that direct-conversion receivers add at the center frequency.</li><li>Live waterfall and bar-graph view, validated against real FM stations.</li></ul></div>
-  </article>
-
-  <article id="openwifi">
-    <div><h3>openwifi bring-up</h3><p class="meta">Zynq-7000, AD9361, FPGA, 802.11, Linux</p></div>
-    <div><p>Brought up the open-source openwifi stack on the ANTSDR E200 until the board worked as a real Wi-Fi access point, then tested its advanced features on hardware.</p>
-    <ul><li>Captured and plotted channel state information and raw IQ.</li><li>Found why injected 802.11n packets were rejected (the default packet subtype), corrected it, and confirmed transmission with hardware counters.</li><li>Reloaded the FPGA image and driver without rebooting, and ran an FPGA-internal loopback.</li></ul></div>
-  </article>
-
-  <article id="beam">
-    <div><h3>Neural-network beamforming</h3><p class="meta">Python, PyTorch, 8×8 antenna array</p></div>
-    <div><p>Reproduced a 2024 IEEE study that trains neural networks to steer an antenna array toward a signal and place nulls on interferers.</p>
-    <ul><li>The LSTM came within 0.56 dB of the closed-form SINR on 1,000 unseen three-signal scenarios.</li><li>Tested input SNR from −10 to +10 dB and up to 21 simultaneous signals, where the gap widened to about 6 dB.</li><li>A control experiment showed that extra data, not the self-improving loop, drove most of the gain.</li></ul></div>
-  </article>
-
-  <article id="stm32">
-    <div><h3>RF modulation classifier on STM32</h3><p class="meta">STM32F446RE, FreeRTOS, TensorFlow Lite Micro</p><span class="now">Just started</span></div>
-    <div><p>My current build: stream IQ samples or features to a microcontroller and identify the modulation type on the device itself, with FreeRTOS handling the tasks.</p></div>
-  </article>
-
-  <article>
-    <div><h3>Other work</h3></div>
-    <ul>
-      <li><b>ECG classification.</b> In a team of three, reproduced six deep learning models on 21,430 recordings, five of them within one percentage point of the published G-mean.</li>
-      <li><b>Spectrum analyzer on STM32F407.</b> Real-time FFT application for a graduate DSP course.</li>
-      <li><b>Multichannel DUC/DDC for 5G.</b> Digital up/down converter design in MATLAB and Vivado.</li>
-      <li><b>Indoor positioning from Wi-Fi.</b> Compared five deep learning architectures, reaching 2–3 m mean absolute error.</li>
-    </ul>
-  </article>
+<section class="band" id="projects"><div class="in"><h2>Projects</h2>
+<article id="spectrum-monitor"><div><h3><a href="projects/spectrum-monitor.html">Live I/Q spectrum monitor</a></h3><p class="meta">C, libiio, KissFFT, machine learning</p></div><div><p>Streams live I/Q samples from a radio board, finds the signals in the band and labels them with a classifier exported to C. Validated against real FM stations.</p><a class="more" href="projects/spectrum-monitor.html">See the project</a></div></article>
+<article id="openwifi"><div><h3><a href="projects/openwifi.html">openwifi bring-up</a></h3><p class="meta">Zynq-7000, FPGA, 802.11, Linux</p></div><div><p>Made a radio board work as a real Wi-Fi access point, then injected custom packets and confirmed them with hardware counters.</p><a class="more" href="projects/openwifi.html">See the project</a></div></article>
+<article id="beamforming"><div><h3><a href="projects/beamforming.html">Neural-network beamforming</a></h3><p class="meta">Python, PyTorch, antenna arrays</p></div><div><p>Reproduced a 2024 IEEE study on an 8×8 array. The LSTM came within 0.56 dB of the exact solution on 1,000 unseen scenarios.</p><a class="more" href="projects/beamforming.html">See the project</a></div></article>
+<article id="wifi-positioning"><div><h3><a href="projects/wifi-positioning.html">Indoor positioning from Wi-Fi</a></h3><p class="meta">Python, TensorFlow, PyTorch</p><span class="now">Published by IEEE</span></div><div><p>Compared five deep learning models on simulated Wi-Fi signals. The best located devices to 2.68 m on average.</p><a class="more" href="projects/wifi-positioning.html">See the project</a></div></article>
+<article id="duc-ddc"><div><h3><a href="projects/duc-ddc.html">Digital up and down converters</a></h3><p class="meta">MATLAB, Simulink, multirate filters</p></div><div><p>Raises a 20 MHz LTE signal from 30.72 to 245.76 Msps for transmission and brings it back down at the receiver.</p><a class="more" href="projects/duc-ddc.html">See the project</a></div></article>
+<article id="skin-nerve-activity"><div><h3><a href="projects/skin-nerve-activity.html">Finding nerve activity in an ECG</a></h3><p class="meta">MATLAB, time-frequency analysis</p></div><div><p>Matching pursuit and synchrosqueezing on a 5,000 Hz ECG recording, with an honest look at how much they explain.</p><a class="more" href="projects/skin-nerve-activity.html">See the project</a></div></article>
+<article id="ecg-classification"><div><h3><a href="projects/ecg-classification.html">ECG classification</a></h3><p class="meta">Python, PyTorch</p></div><div><p>Reproduced six published models, five within one percentage point, and added a Transformer with 56% fewer parameters than the best one.</p><a class="more" href="projects/ecg-classification.html">See the project</a></div></article>
 </div></section>
-
-<style>
-#experience{background:light-dark(#dff3f4,#122052)}
-#experience article{border-color:light-dark(#a9d3d6,#34467f)}
-</style>
-<section class="band" id="experience"><div class="in">
+<section class="band" style="padding-top:0"><div class="in"><h2>In development</h2>
+<article><div><h3>AD9361 Linux kernel driver</h3><p class="meta">C, Linux kernel, SPI, device tree</p></div><div><p>A from-scratch driver for the AD9361 RF transceiver, starting with SPI register access and reading back the chip ID.</p></div></article>
+<article><div><h3>RF modulation classifier on STM32</h3><p class="meta">FreeRTOS, TensorFlow Lite Micro</p></div><div><p>Streams I/Q data to a microcontroller that identifies the modulation type on the device itself.</p></div></article></div></section>
+<section class="band ice" id="experience"><div class="in">
   <h2>Experience and education</h2>
   <article><div><h3>Capgemini</h3><p class="meta">Intern, Bangalore<br>May to August 2026</p></div>
-  <div><p>Brought up a software-defined radio platform (Zynq-7000 and AD9361): built firmware from source with Vivado and Vitis, configured U-Boot with network boot, and resolved cross-toolchain build problems. The AD9361 driver, spectrum monitor and openwifi work above came out of this internship.</p></div></article>
+  <div><p>Brought up a software-defined radio platform (Zynq-7000 and AD9361): built firmware from source with Vivado and Vitis, configured U-Boot with network boot, and resolved cross-toolchain build problems. The spectrum monitor, openwifi and AD9361 driver work came out of this internship.</p></div></article>
   <article><div><h3>Capgemini</h3><p class="meta">Intern, Bangalore<br>August to December 2023</p></div>
   <div><p>Wrote C for PIC32MX microcontrollers in industrial predictive-maintenance sensor nodes: data acquisition, ADC processing, and SPI, UART and I2C links. Worked on sleep modes and power supply design for ARM Cortex-M0+ nodes.</p></div></article>
   <article><div><h3>Arizona State University</h3><p class="meta">MS, Electrical Engineering<br>Expected May 2027</p></div>
@@ -124,11 +48,6 @@ article li{margin-bottom:8px}
   <div><p>Embedded systems, microcontrollers, VLSI design, control systems, communication systems.</p></div></article>
 </div></section>
 
-<style>
-dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:14px 48px;margin:0}
-dt{font-weight:600}dd{margin:0}
-@media(max-width:760px){dl{grid-template-columns:minmax(0,1fr);gap:2px}dd{margin-bottom:14px}}
-</style>
 <section class="band" id="skills"><div class="in">
   <h2>Skills</h2>
   <dl>
@@ -139,25 +58,12 @@ dt{font-weight:600}dd{margin:0}
   </dl>
 </div></section>
 </main>
-
-<style>
-#contact{background:var(--sun);color:#0b1433}
-#contact a{color:#0b1433;font-weight:600;display:inline-block;padding:8px 0}
-#contact a[hidden]{display:none}
-#contact .row{display:flex;flex-wrap:wrap;gap:4px 32px;font-size:18px}
-</style>
 <footer class="band" id="contact"><div class="in">
   <h2>Get in touch</h2>
-  <p>Based in Tempe, Arizona.</p>
-  <div class="row"><a href="mailto:pharish2@asu.edu">pharish2@asu.edu</a><a href="https://www.linkedin.com/in/puneet-kumar-harish-ba6020384/">LinkedIn</a><a id="gh" hidden>GitHub</a></div>
+  <div class="row"><a href="mailto:pharish2@asu.edu">pharish2@asu.edu</a><a href="https://www.linkedin.com/in/puneet-kumar-harish-ba6020384/">LinkedIn</a><a href="https://github.com/Puneet65445">GitHub</a></div>
 </div></footer>
-
 <script>
 {
-// On <name>.github.io this shows a link to github.com/<name> automatically.
-const m=location.hostname.match(/^([a-z0-9-]+)\.github\.io$/i),gh=document.getElementById('gh');
-if(m){gh.href='https://github.com/'+m[1];gh.hidden=false}
-
 // Simulated waterfall: [centre 0..1, width, strength, burstiness]
 const sig=[[.14,.012,.95,0],[.34,.045,.85,0],[.55,.075,.8,.55],[.73,.02,.9,.2],[.88,.03,.75,.75]];
 const stops=[[11,20,51],[59,79,216],[79,193,198],[247,228,99],[232,68,44]];

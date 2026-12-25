@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Indoor positioning from Wi-Fi | Puneet Kumar Harish</title>
+<meta name="description" content="A published comparison of five deep learning models that locate a device indoors from Wi-Fi signal strength.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;800&family=Red+Hat+Text:wght@400;600&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="hero"><nav aria-label="Main"><a href="../index.html">Puneet Kumar Harish</a><a href="../index.html#projects">All projects</a></nav><div class="intro"><h1>Indoor positioning from Wi-Fi</h1><p>A published comparison of five deep learning models that locate a device indoors from Wi-Fi signal strength.</p><p class="meta">Bachelor’s final project, VIT Chennai, 2025 · Python, TensorFlow, PyTorch, MATLAB · with Khushi Neelesh Chandawar, supervised by Dr. Sukriti</p><a class="btn" href="https://ieeexplore.ieee.org/document/11187650/">Read the paper on IEEE Xplore</a></div></header>
+<main>
+<section class="band ice"><div class="in"><h2>Average error with realistic signal fading</h2><div class="bars"><div class="hi"><span>Transformer</span><i style="width:93%">2.68 m</i></div><div class=""><span>CNN</span><i style="width:94%">2.73 m</i></div><div class=""><span>GAN</span><i style="width:97%">2.81 m</i></div><div class=""><span>ANN</span><i style="width:100%">2.89 m</i></div><div class=""><span>Autoencoder</span><i style="width:100%">2.89 m</i></div></div><p style="margin-top:20px">Mean absolute error, lower is better. The Transformer did best, but all five models are within about 0.2 m of each other.</p></div></section>
+<section class="band "><div class="in"><h2>How we tested it</h2><ol class="flow"><li><b>Room</b>20 × 20 × 20 m simulated office with 4 access points</li><li><b>Signals</b>1,000 random device positions, with log-normal shadowing for obstacles</li><li><b>Models</b>Transformer, CNN, GAN, ANN and autoencoder on the same data</li><li><b>Score</b>Distance between predicted and true 3D position</li></ol></div></section>
+<section class="band ice"><div class="in"><div class="two"><figure><img src="../img/positioning.png" alt="3D scatter plot of true and predicted device positions" loading="lazy"><figcaption>True device positions (blue), access points (red) and CNN predictions (green).</figcaption></figure><div><h2>Limits</h2><ul><li>The data is simulated. Real buildings add reflections, people and changing layouts.</li><li>One room with a fixed access point layout</li><li>Limited hyperparameter tuning, so the ranking between close models could change</li></ul></div></div></div></section>
+</main>
+<section class="band"><div class="in"><p>Next project</p><h2 style="margin:0"><a href="duc-ddc.html">Digital up and down converters</a></h2></div></section>
+<footer class="band" id="contact"><div class="in">
+  <h2>Get in touch</h2>
+  <div class="row"><a href="mailto:pharish2@asu.edu">pharish2@asu.edu</a><a href="https://www.linkedin.com/in/puneet-kumar-harish-ba6020384/">LinkedIn</a><a href="https://github.com/Puneet65445">GitHub</a></div>
+</div></footer>
+</body>
+</html>

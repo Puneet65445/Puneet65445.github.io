@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Live I/Q spectrum monitor | Puneet Kumar Harish</title>
+<meta name="description" content="Captures live radio samples, shows what is on the air, and labels each signal with a small classifier running in C.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;800&family=Red+Hat+Text:wght@400;600&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="hero"><nav aria-label="Main"><a href="../index.html">Puneet Kumar Harish</a><a href="../index.html#projects">All projects</a></nav><div class="intro"><h1>Live I/Q spectrum monitor</h1><p>Captures live radio samples, shows what is on the air, and labels each signal with a small classifier running in C.</p><p class="meta">Capgemini internship, 2026 · C, libiio, KissFFT, Python, scikit-learn · ANTSDR E200</p></div></header>
+<main>
+<section class="band ice"><div class="in"><div class="keys"><div><b>1,024</b>point FFT per frame</div><div><b>128</b>channels across the captured band</div><div><b>92.5%</b>classifier accuracy on 40 held-out samples</div><div><b>15</b>decision trees, exported to plain C</div></div></div></section>
+<section class="band "><div class="in"><h2>How it works</h2><ol class="flow"><li><b>Radio</b>ANTSDR E200 streams I/Q samples over Ethernet through libiio</li><li><b>Window and FFT</b>Hann window, then a 1,024-point KissFFT in floating point</li><li><b>Channelize</b>8 bins per channel, power in dB, threshold 6 dB above the average</li><li><b>Classify</b>Random forest in C: FM broadcast, noise or leakage</li><li><b>Display</b>Live power and class waterfalls in Python</li></ol></div></section>
+<section class="band "><div class="in"><div class="two"><div><h2>What I solved</h2><ul><li><b>False signal at the center.</b> The receiver leaks its own oscillator onto whatever frequency it is tuned to. I confirmed it was repeatable, excluded those channels, and tuned 150 kHz off each station so real signals never landed there.</li><li><b>Machine learning without Python on the radio side.</b> I trained the model in scikit-learn, then generated a C header of if/else rules, so the C program needs no ML library.</li><li><b>Checking against reality.</b> I validated detections against known FM stations in Bangalore, including 93.5 and 98.3 MHz.</li></ul></div><div><h2>Limits</h2><ul><li>The training set is small: 133 samples, 104 of them FM. The accuracy figure is a first result, not a benchmark.</li><li>The strongest channel inside a real FM signal can look like leakage to the classifier.</li><li>The FFT runs in floating point. A fixed-point version would be the next step for a microcontroller.</li></ul></div></div></div></section>
+</main>
+<section class="band"><div class="in"><p>Next project</p><h2 style="margin:0"><a href="openwifi.html">openwifi bring-up</a></h2></div></section>
+<footer class="band" id="contact"><div class="in">
+  <h2>Get in touch</h2>
+  <div class="row"><a href="mailto:pharish2@asu.edu">pharish2@asu.edu</a><a href="https://www.linkedin.com/in/puneet-kumar-harish-ba6020384/">LinkedIn</a><a href="https://github.com/Puneet65445">GitHub</a></div>
+</div></footer>
+</body>
+</html>

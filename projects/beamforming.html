@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Neural-network beamforming | Puneet Kumar Harish</title>
+<meta name="description" content="Trained neural networks to steer a 64-antenna array, reproducing a 2024 IEEE study and measuring where the reproduction falls short.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;800&family=Red+Hat+Text:wght@400;600&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="hero"><nav aria-label="Main"><a href="../index.html">Puneet Kumar Harish</a><a href="../index.html#projects">All projects</a></nav><div class="intro"><h1>Neural-network beamforming</h1><p>Trained neural networks to steer a 64-antenna array, reproducing a 2024 IEEE study and measuring where the reproduction falls short.</p><p class="meta">Solo graduate project, ASU EEE 596, Fall 2026 · Python, PyTorch</p><a class="btn" href="../reports/beamforming-report.pdf">Read the report (PDF)</a></div></header>
+<main>
+<section class="band ice"><div class="in"><div class="keys"><div><b>0.56 dB</b>LSTM gap to the exact solution with 3 signals</div><div><b>1,000</b>unseen test scenarios</div><div><b>1 million</b>training records for 3 signals</div></div></div></section>
+<section class="band "><div class="in"><h2>The idea</h2><p>An antenna array can keep its gain on a wanted signal while canceling interferers. The classical method, null-steering beamforming (NSB), is exact but needs a matrix inversion every time the scene changes. I trained LSTM, GRU and feed-forward networks to predict the same 64 complex weights in one pass, then compared them with NSB using SINR, the ratio of signal to interference plus noise.</p></div></section>
+<section class="band ice"><div class="in"><h2>Results</h2><div class="figs"><figure><img src="../img/beam-snr.png" alt="Line chart of SINR against input SNR for NSB, LSTM, GRU and FFNN" loading="lazy"><figcaption>The LSTM stays closest to NSB. At +10 dB input SNR it falls about 3 dB behind. Made with an earlier set of models.</figcaption></figure><figure><img src="../img/beam-gap.png" alt="Bar chart of the SINR gap to NSB for 3, 11 and 21 signals" loading="lazy"><figcaption>More signals are harder to learn. Doubling the data to 600,000 records cut the gap at 21 signals from 6.68 to 6.00 dB.</figcaption></figure><figure><img src="../img/beam-loop.png" alt="Line chart comparing the self-improving loop with a control" loading="lazy"><figcaption>My own control experiment: random extra data gave most of the gain credited to the self-improving loop.</figcaption></figure></div></div></section>
+<section class="band "><div class="in"><div class="two"><div><h2>What matched the paper</h2><ul><li>The ranking: LSTM, then GRU, then feed-forward</li><li>Main-lobe accuracy, 0.45° against 0.47° for NSB in my runs</li><li>The benefit of more training data</li></ul></div><div><h2>What did not</h2><ul><li>The near-zero gap with many signals. I used 0.6 to 1 million records; the paper used 3 to 5 million.</li><li>Null depth: about 37 dB of interferer suppression against 46 dB</li><li>I did not measure speed, so the paper’s speed advantage is untested here</li></ul></div></div></div></section>
+</main>
+<section class="band"><div class="in"><p>Next project</p><h2 style="margin:0"><a href="wifi-positioning.html">Indoor positioning from Wi-Fi</a></h2></div></section>
+<footer class="band" id="contact"><div class="in">
+  <h2>Get in touch</h2>
+  <div class="row"><a href="mailto:pharish2@asu.edu">pharish2@asu.edu</a><a href="https://www.linkedin.com/in/puneet-kumar-harish-ba6020384/">LinkedIn</a><a href="https://github.com/Puneet65445">GitHub</a></div>
+</div></footer>
+</body>
+</html>
