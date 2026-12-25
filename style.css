@@ -49,3 +49,5 @@ dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:14px 48px;
 #contact a{color:var(--dlink);font-weight:600;display:inline-block;padding:8px 0}#contact a[hidden]{display:none}
 .row{display:flex;flex-wrap:wrap;gap:4px 32px;font-size:18px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:26px 48px}
+.brief h2{font-size:22px;margin-bottom:10px}.brief p{margin:0;font-size:18px}.brief{padding-block:clamp(32px,4vw,56px)}
